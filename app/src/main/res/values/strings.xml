@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Peek</string>
+    
+    <!-- ExoPlayer control strings -->
+    <string name="exo_controls_play_description">Play</string>
+    <string name="exo_controls_pause_description">Pause</string>
+</resources>
