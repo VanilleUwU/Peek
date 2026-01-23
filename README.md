@@ -5,7 +5,7 @@
 
 ### ✨ Features
 
-- **Instant TikTok Preview** - Share any TikTok link to Peek and watch it in a floating overlay
+- **Instant TikTok Preview** - Share any TikTok link to Peek or just click and watch it in a floating overlay
 - **Video Playback** - Full video support with ExoPlayer/Media3 for smooth, reliable playback
 - **Photo Slideshows** - Native support for TikTok photo slideshows with parallax effects and background music
 - **Material You 3 Expressive Design** - Beautiful UI with:
@@ -13,7 +13,6 @@
   - Dynamic color theming
   - Smooth animations
 - **Overlay Mode** - Watch videos without switching apps
-- **Smart Fallbacks** - Automatic WebView fallback if video extraction fails
 
 ### 🔗 Supported Links
 
