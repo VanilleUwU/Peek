@@ -1,6 +1,4 @@
-# Peek v1.0.0 Release Notes
-
-## 🎉 Initial Release
+# Peek TikToks without TikTok
 
 **Peek** is a Material You 3 Expressive Android app that lets you preview TikTok videos without having Tik Tok installed.
 **Why?**: May due to privacy reasons or for social detox you don't want to have the app installed but still want to watch TikToks friends send you.
