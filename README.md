@@ -1,31 +1,123 @@
-# Peek TikToks without TikTok
+# Peek
 
-**Peek** is a Material You 3 Expressive Android app that lets you preview TikTok videos without having Tik Tok installed.
-**Why?**: May due to privacy reasons or for social detox you don't want to have the app installed but still want to watch TikToks friends send you.
+> Watch TikToks and Instagram Reels without the apps. Privacy-first, distraction-free.
 
-### ✨ Features
+## What's This?
 
-- **Instant TikTok Preview** - Share any TikTok link to Peek or just click and watch it in a floating overlay
-- **Video Playback** - Full video support with ExoPlayer/Media3 for smooth, reliable playback
-- **Photo Slideshows** - Native support for TikTok photo slideshows with parallax effects and background music
-- **Material You 3 Expressive Design** - Beautiful UI with:
-  - Wavy progress indicators
-  - Dynamic color theming
-  - Smooth animations
-- **Overlay Mode** - Watch videos without switching apps
+Peek lets you view social media content your friends share without installing the actual apps. No tracking, no algorithmic rabbit holes, no infinite scrolling—just the content you want to see.
 
-### 🔗 Supported Links
+Perfect for:
+- 🔒 Privacy-conscious users who don't want social media apps
+- 🧘 Social detox while staying connected
+- 🪶 Keeping your phone lightweight and focused
 
-- `tiktok.com`
-- `www.tiktok.com`
-- `vm.tiktok.com` (short links)
+## Features
 
-### 📱 Requirements
+**Content Support**
+- TikTok videos & photo slideshows with music
+- Instagram Reels, posts, IGTV, and carousels
 
-- Android 12 (API 31) or higher
+**Experience**
+- Material You 3 design with dynamic colors
+- Native video playback (ExoPlayer)
+- Picture-in-Picture mode (WIP)
+- Download support (WIP)
+- Intelligent fallback system
+
+**Privacy**
+- Zero tracking or analytics
+- No accounts or login
+- Open source and auditable
+- Minimal permissions
+
+## Tech Stack
+
+Built with modern Android best practices:
+- **Architecture**: MVVM + Clean Architecture
+- **UI**: Jetpack Compose + Material 3
+- **Language**: Kotlin + Coroutines
+- **Principles**: SOLID, DRY, KISS
+
+Key libraries: Media3, OkHttp, Coil
+
+## Requirements
+
+- Android 12+ (API 31)
 - Internet connection
-- TikTok not installed
+- That's it
+
+## Setup
+
+1. Install the app
+2. Share a TikTok/Instagram link to Peek or just click it
+3. Watch in a floating overlay
+
+**Pro tip**: Enable App Links in Settings → Apps → Peek → Open by default to auto-open supported links.
+
+## Supported URLs
+
+```
+TikTok:
+  - tiktok.com/@user/video/123
+  - vm.tiktok.com/xxx (short links)
+
+Instagram:
+  - instagram.com/reel/xxx
+  - instagram.com/p/xxx (posts)
+  - instagram.com/tv/xxx
+```
+
+## Building
+
+```bash
+./gradlew assembleDebug    # Build
+./gradlew test              # Run tests
+./gradlew installDebug      # Install
+```
+
+Requires: Android Studio Hedgehog+, JDK 11+
+
+## Architecture
+
+Clean, maintainable code organized by feature:
+
+```
+├── data/         Network & HTTP
+├── domain/       Business logic contracts
+├── extraction/   Platform extractors (TikTok, Instagram)
+├── ui/           Compose UI + ViewModels
+└── utils/        Constants, helpers, permissions
+```
+
+**Design patterns**: Facade, Strategy, Factory, Singleton, Observer  
+**Code quality**: Comprehensive KDoc, zero magic numbers, type-safe errors
+
+## Contributing
+
+PRs welcome! Please:
+- Follow SOLID principles
+- Add documentation
+- Write tests
+- Keep it simple
+
+## Known Limitations
+
+- Can't access private or age-restricted content
+- Some content requires authentication
+- API rate limits may apply
+- Regional restrictions may block content
+
+## License
+
+Apache 2.0
+
+## Disclaimer
+
+Independent project, not affiliated with TikTok, Instagram, Meta, or ByteDance.  
+For educational and personal use. Respect platform ToS and applicable laws.
 
 ---
 
-*Built with Jetpack Compose, Media3, and Coil*
+**Built with ❤️ and Kotlin**
+
+*Clean • Maintainable • Privacy-First*

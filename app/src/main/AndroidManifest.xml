@@ -17,6 +17,8 @@
         <activity
             android:name=".PeekActivity"
             android:exported="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:theme="@style/Theme.Peek.Overlay">
 
             <!-- Handle TikTok shared links -->
@@ -47,6 +49,37 @@
 
                 <!-- Mobile domain -->
                 <data android:scheme="https" android:host="m.tiktok.com" />
+            </intent-filter>
+
+            <!-- Handle Instagram Reels shared links -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- Instagram Reels -->
+                <data android:scheme="https" android:host="www.instagram.com" android:pathPrefix="/reel/" />
+                <data android:scheme="https" android:host="instagram.com" android:pathPrefix="/reel/" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- Instagram Posts -->
+                <data android:scheme="https" android:host="www.instagram.com" android:pathPrefix="/p/" />
+                <data android:scheme="https" android:host="instagram.com" android:pathPrefix="/p/" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <!-- Instagram TV -->
+                <data android:scheme="https" android:host="www.instagram.com" android:pathPrefix="/tv/" />
+                <data android:scheme="https" android:host="instagram.com" android:pathPrefix="/tv/" />
             </intent-filter>
         </activity>
 
