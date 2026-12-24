@@ -69,13 +69,20 @@ Instagram:
 
 ## Building
 
+Use JDK 17 and install Android SDK Platform 36. Set `ANDROID_HOME` to your SDK directory or set `sdk.dir` in a local `local.properties`. Run the checked-in Gradle wrapper from the repo root; Android Studio is optional.
+
 ```bash
-./gradlew assembleDebug    # Build
-./gradlew test              # Run tests
-./gradlew installDebug      # Install
+./gradlew :app:assembleDebug :app:testDebugUnitTest
 ```
 
-Requires: Android Studio Hedgehog+, JDK 11+
+The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. To install it and run the device tests, connect an Android 12+ (API 31+) device or start an emulator:
+
+```bash
+./gradlew :app:installDebug
+./gradlew :app:connectedDebugAndroidTest
+```
+
+The device tests cover Android share-intent handling, not live playback or picture-in-picture behavior.
 
 ## Architecture
 
