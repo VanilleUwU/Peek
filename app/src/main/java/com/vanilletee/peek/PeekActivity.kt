@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.vanilletee.peek.extraction.ContentIntent
 import com.vanilletee.peek.ui.screens.PeekScreen
 import com.vanilletee.peek.ui.theme.PeekTheme
 import com.vanilletee.peek.utils.Constants
@@ -52,12 +53,12 @@ class PeekActivity : ComponentActivity() {
     }
 
     /**
-     * Extracts the content URL from the intent data.
+     * Extracts a direct URL or a single supported plain-text shared link.
      *
      * @return The URL string if present, null otherwise
      */
     private fun extractContentUrl(): String? {
-        return intent?.data?.toString()
+        return ContentIntent.url(intent)
     }
 
     /**
