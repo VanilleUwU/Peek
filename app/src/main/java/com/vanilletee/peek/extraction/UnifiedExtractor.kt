@@ -40,24 +40,13 @@ class UnifiedExtractor : VideoExtractor {
      *
      * @param url The content URL to extract from (TikTok or Instagram)
      * @return ExtractionResult containing either Success, PhotoSlideshow, or Error
-     * @throws IllegalArgumentException if URL is empty or blank
-     */
+         */
     override suspend fun extract(url: String): VideoExtractor.ExtractionResult {
-        require(url.isNotBlank()) { "URL cannot be empty or blank" }
-
-        Log.d(TAG, "Processing URL: $url")
-
-        return when {
-            isTikTokUrl(url) -> {
-                Log.d(TAG, "Detected TikTok URL, routing to TikTokExtractor")
-                tiktokExtractor.extract(url)
-            }
-            isInstagramUrl(url) -> {
-                Log.d(TAG, "Detected Instagram URL, routing to InstagramExtractor")
-                instagramExtractor.extract(url)
-            }
-            else -> {
-                Log.e(TAG, "Unsupported URL: $url")
+        return when (SupportedPlatform.fromUrl(url)) {
+            SupportedPlatform.TIKTOK -> tiktokExtractor.extract(url)
+            SupportedPlatform.INSTAGRAM -> instagramExtractor.extract(url)
+            null -> {
+                Log.e(TAG, "Unsupported URL")
                 VideoExtractor.ExtractionResult.Error(
                     VideoExtractor.ExtractionError.ParseError(
                         Constants.ErrorMessages.UNSUPPORTED_PLATFORM
@@ -65,27 +54,5 @@ class UnifiedExtractor : VideoExtractor {
                 )
             }
         }
-    }
-
-    /**
-     * Checks if the URL is from TikTok.
-     *
-     * Supports both standard TikTok URLs and short URL formats.
-     *
-     * @param url The URL to check
-     * @return true if URL contains TikTok domain, false otherwise
-     */
-    private fun isTikTokUrl(url: String): Boolean {
-        return url.contains(Constants.Platforms.TIKTOK_DOMAIN, ignoreCase = true)
-    }
-
-    /**
-     * Checks if the URL is from Instagram.
-     *
-     * @param url The URL to check
-     * @return true if URL contains Instagram domain, false otherwise
-     */
-    private fun isInstagramUrl(url: String): Boolean {
-        return url.contains(Constants.Platforms.INSTAGRAM_DOMAIN, ignoreCase = true)
     }
 }
