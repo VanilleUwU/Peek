@@ -84,6 +84,25 @@ The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. To install it a
 
 The device tests cover Android share-intent handling, not live playback or picture-in-picture behavior.
 
+### Checking a direct APK update
+
+Before attaching a new APK to a GitHub release, keep the old release asset and
+check the signed candidate against it. On Linux/macOS, with Python 3 and the Android
+SDK build tools installed, run:
+
+```bash
+python3 tools/check_release.py previous-Peek.apk candidate-Peek.apk --build-tools "$ANDROID_HOME/build-tools/35.0.0"
+```
+
+The check is read-only. It requires valid signatures, the same signer set,
+the Peek package name, a higher version code and a non-debuggable candidate.
+It also rejects the standard Android Debug certificate subject. A certificate
+name cannot establish who controls the signing key.
+A deliberate key rotation needs separate Android-version/lineage checks.
+A pass still needs an install-over-previous smoke test on a disposable device.
+Never upload a signing key or its password to the repository.
+
+
 ## Architecture
 
 Clean, maintainable code organized by feature:
