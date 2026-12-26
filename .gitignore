@@ -27,3 +27,8 @@ replay_pid*
 .kotlin/
 # The launcher requires this JAR in a fresh checkout.
 !gradle/wrapper/gradle-wrapper.jar
+
+# Local Android SDK path, Gradle project caches, and generated build output.
+/local.properties
+.gradle/
+build/
