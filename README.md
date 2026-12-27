@@ -48,11 +48,13 @@ Key libraries: Media3, OkHttp, Coil
 
 ## Setup
 
-1. Install the app
-2. Share a TikTok/Instagram link to Peek or just click it
-3. Watch in a floating overlay
+Peek opens from a link, not an app-drawer icon. After installing it:
 
-**Pro tip**: Enable App Links in Settings → Apps → Peek → Open by default to auto-open supported links.
+1. In a browser or another app, tap **Share** on a supported public link.
+2. Select **Peek** in Android’s share sheet. Share the link as plain text, not as an image or video attachment.
+3. Peek opens its viewer. If tapping a link normally opens your browser instead, use **Share → Peek**; you do not have to change your default browser.
+
+Peek does not need a social-media account, but opening content still makes network requests. “No analytics” does not mean the content providers cannot see your IP address.
 
 ## Supported URLs
 
