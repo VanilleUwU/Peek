@@ -30,9 +30,21 @@ jobs:
           if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install --no-install-recommends ffmpeg; fi
           sdkmanager --install "platforms;android-36" "build-tools;35.0.0" "emulator" "system-images;android-31;google_apis;x86_64"
           emulator -accel-check
-          echo no | avdmanager create avd -n peekqa -k 'system-images;android-31;google_apis;x86_64' -d pixel_2
-          emulator -avd peekqa -accel on -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 >/tmp/peek-emulator.log 2>&1 &
-          timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done'
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/peek-avds" ANDROID_USER_HOME="$RUNNER_TEMP/peek-user"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo no | avdmanager create avd -n peekqa -k 'system-images;android-31;google_apis;x86_64' -d pixel_2 -p "$ANDROID_AVD_HOME/peekqa.avd"
+          test -s "$ANDROID_AVD_HOME/peekqa.avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-31\n' "$ANDROID_AVD_HOME/peekqa.avd" > "$ANDROID_AVD_HOME/peekqa.ini"
+          emulator -list-avds | grep -Fx peekqa
+          nohup emulator -avd peekqa -accel on -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 </dev/null >/tmp/peek-emulator.log 2>&1 &
+          epid=$!
+          for i in $(seq 1 150); do
+            kill -0 "$epid" || { tail -50 /tmp/peek-emulator.log; exit 1; }
+            if adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | grep -Fxq 1; then break; fi
+            sleep 2
+          done
+          adb -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r' | grep -Fx 1
           adb shell input keyevent 82
           adb shell wm size 720x1280
           adb shell wm density 240
