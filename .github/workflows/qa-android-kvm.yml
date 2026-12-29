@@ -1,0 +1,53 @@
+name: Peek isolated Android smoke
+on:
+  push:
+    branches: [qa/android-kvm-20261229]
+permissions:
+  contents: read
+concurrency:
+  group: peek-one-off-ui
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare disposable emulator and Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          df -h .
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install --no-install-recommends ffmpeg; fi
+          sdkmanager --install "platforms;android-36" "build-tools;35.0.0" "emulator" "system-images;android-31;google_apis;x86_64"
+          emulator -accel-check
+          echo no | avdmanager create avd -n peekqa -k 'system-images;android-31;google_apis;x86_64' -d pixel_2
+          emulator -avd peekqa -accel on -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 >/tmp/peek-emulator.log 2>&1 &
+          timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb shell wm size 720x1280
+          adb shell wm density 240
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Test release gate and isolated Android user paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tools -v
+          bash tools/qa_ui_smoke.sh
+      - name: Synthetic failure diagnostics
+        if: failure()
+        run: |
+          tail -30 /tmp/peek-emulator.log || true
+          adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|mode=pinned' | head -10 || true
+          adb logcat -d -s VideoPlayer:D AndroidRuntime:E | tail -50 || true
